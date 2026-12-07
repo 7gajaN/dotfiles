@@ -32,7 +32,6 @@ symlinked out of a user's home — see [`system/sddm/README.md`](system/sddm/REA
 
 ### Terminal & Shell
 - **Kitty**: GPU-based terminal emulator.
-- **Ranger**: Vim-like terminal file manager.
 - **Zsh**: primary shell (see `.zshrc`).
 - **Bash**: fallback shell (see `.bashrc`).
 
@@ -71,7 +70,9 @@ symlinked out of a user's home — see [`system/sddm/README.md`](system/sddm/REA
 
 ### Installed, but no config in this repo
 - **mako**: Wayland notification daemon, running on defaults.
-- **PulseAudio/Pavucontrol**: sound system and volume control.
+- **Ranger**: Vim-like terminal file manager, running on defaults.
+- **PipeWire/Pavucontrol**: sound system (PulseAudio clients via
+  `pipewire-pulse`) and volume control.
 - **GTK 3.0**: theme and appearance settings.
 
 ## Session Persistence
