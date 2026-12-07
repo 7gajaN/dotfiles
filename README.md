@@ -13,7 +13,9 @@ Two kinds of config live here, installed two different ways.
 | `system/*` | `/etc`, `/usr/share` | copied by a script (root-owned) |
 
 Everything under `.config/` is symlinked into `~/.config`, so edits in either
-place are the same file. `system/` holds root-owned system files that cannot be
+place are the same file. Two exceptions are linked one level deeper, because
+their parent directories hold machine-local state: `~/.config/OpenRGB/profiles`
+and the OpenRGB units in `~/.config/systemd/user/`. `system/` holds root-owned system files that cannot be
 symlinked out of a user's home — see [`system/sddm/README.md`](system/sddm/README.md).
 
 ## Apps and Tools Configured
@@ -54,9 +56,21 @@ symlinked out of a user's home — see [`system/sddm/README.md`](system/sddm/REA
   See [`system/sddm/README.md`](system/sddm/README.md) — it documents the Qt5
   greeter trap that makes a broken theme fail silently.
 
+### RGB Lighting
+- **OpenRGB**: keyboard set to static sky blue (`#40A0FF`) by the profile in
+  `.config/OpenRGB/profiles/`, run as a user service. A udev rule restarts the
+  service when the keyboard is replugged, because the keyboard resets to its
+  hardware rainbow and OpenRGB does not hot-plug. The rule is root-owned:
+
+  ```sh
+  sudo sh system/openrgb/install.sh
+  ```
+
+  See [`system/openrgb/README.md`](system/openrgb/README.md) for the symlinks
+  and the device-name trap that makes an old profile apply nothing.
+
 ### Installed, but no config in this repo
 - **mako**: Wayland notification daemon, running on defaults.
-- **OpenRGB**: RGB lighting control for hardware.
 - **PulseAudio/Pavucontrol**: sound system and volume control.
 - **GTK 3.0**: theme and appearance settings.
 

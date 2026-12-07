@@ -1,0 +1,3 @@
+# Logitech G Pro RGB keyboard (046d:c339): when it is plugged in, ask the
+# logged-in user's systemd to reapply the OpenRGB profile.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="046d", ATTR{idProduct}=="c339", TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="openrgb-keyboard-replug.service"
