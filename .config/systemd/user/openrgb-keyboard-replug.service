@@ -1,0 +1,11 @@
+[Unit]
+Description=Reapply OpenRGB profile after the Logitech G Pro keyboard is plugged in
+# Started by the udev rule /etc/udev/rules.d/61-openrgb-gpro-replug.rules.
+# OpenRGB does not hot-plug devices, so the server is restarted to detect the
+# keyboard again and load the profile (static blue).
+
+[Service]
+Type=oneshot
+# Give the keyboard time to finish USB init before OpenRGB detects devices.
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/systemctl --user restart openrgb.service
